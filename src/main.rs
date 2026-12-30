@@ -268,6 +268,25 @@ fn main() {
     show(&route);
     show("Local");
 
+    println!("---------------------------");
 
+    //string methods
+    let raw = "  cafe stop  ";
+    let cleaned = raw.trim();
+    let label = cleaned.replace("cafe", "caf\u{00e9}");
+    println!("{} / {}", label.len(), label.chars().count());
+    for part in label.split_whitespace(){
+        println!("{part}");
+    }
 
+    println!("---------------------------");
+
+    //ownership
+    let original = String::from("Northbound");
+    let moved = original;
+    let duplicate = moved.clone();
+    let coach = 7;
+    let coach_copy = coach;
+    println!("{moved} / {duplicate}");
+    println!("{coach} / {coach_copy}");
 }
