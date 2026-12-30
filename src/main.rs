@@ -3,7 +3,6 @@ fn trip_minutes(ride: u32, transfer: u32) -> u32{
     ride + transfer //adding a semicolon returns () which conflicts with the declared u32 return type
 }
 
-
 fn sum_to(n: u32) -> u64 {
     if n == 0 {
         0
@@ -11,6 +10,11 @@ fn sum_to(n: u32) -> u64 {
         u64::from(n) + sum_to(n-1)
     }
 }
+
+fn show(label: &str) {
+    println!("[{label}]");
+}
+
 //where execution begins
 fn main() { 
     /*  
@@ -256,7 +260,13 @@ fn main() {
     //recursion
     println!("{}", sum_to(4));
 
+    println!("---------------------------");
 
+    //strings
+    let mut route = String::from("East"); // 'string' owns a growable UTF-8 Buffer
+    route.push_str(" Express");
+    show(&route);
+    show("Local");
 
 
 
