@@ -15,6 +15,12 @@ fn show(label: &str) {
     println!("[{label}]");
 }
 
+fn add_zone(label2: &mut String){
+    label2.push_str(" / Zone B");
+}
+
+
+
 //where execution begins
 fn main() { 
     /*  
@@ -289,4 +295,56 @@ fn main() {
     let coach_copy = coach;
     println!("{moved} / {duplicate}");
     println!("{coach} / {coach_copy}");
+    //println!("original: {original}"); fails because original has been replaced
+
+    println!("---------------------------");
+
+    //Borrowing and refrences
+    let mut label2 = String::from("Express");
+    let first_view = &label2;
+    println!("{first_view}");
+    add_zone(&mut label2);
+    println!("{label2}");
+    //println!("{first_view}"); Doesnt work because its an immutable borrow
+
+    println!("---------------------------");
+
+    //slices, borrow a contigous part of a collection, &[T] borrows elements and &str borrows text
+    let fares = [140, 180, 220, 260];
+    let middle: &[i32] = &fares[1..3];
+    let label = "AB-620";
+    let prefix = &label[..2];
+    println!("{middle:?}, {prefix}");
+    println!("{:?}", fares.get(3..6));
+
+    println!("---------------------------");
+
+    //data structures
+    let seat_row = [true, false, true]; // fixed sequence
+    let mut waitlist = vec!["Mina"]; // growable sequence
+    waitlist.push("Homero");
+    let passenger = ("Mina", 14_u32); // mixed types
+    println!("{seat_row:?} / {waitlist:?} / {passenger:?}");
+
+    println!("---------------------------");
+
+    //Arrays
+    let mut delays: [u32; 4] = [0; 4];
+    delays[1] = 12;
+    let total: u32 = delays.iter().sum();
+    println!("{} entries , {total} minutes", delays.len());
+    println!("{:?}", delays.get(4));
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
