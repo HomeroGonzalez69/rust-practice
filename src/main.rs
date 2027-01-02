@@ -378,8 +378,18 @@ fn main() {
 
     println!("---------------------------"); 
 
-    //Hash Map
+    //Hash Map, associates each key with one value, insert, get, entry and remove
+    use std::collections::HashMap;
+    let mut visits = HashMap::new();
+    for stop in ["Pier", "Park", "Pier"]{
+        *visits.entry(stop).or_insert(0)+=1;
+    }
+    visits.insert("Museum", 10);
 
+    println!("{:?}", visits.get("Pier"));
+    println!("{:?}", visits.get("Museum"));
+
+    println!("---------------------------"); 
 
 
 
