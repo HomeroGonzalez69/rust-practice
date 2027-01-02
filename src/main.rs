@@ -329,19 +329,56 @@ fn main() {
     println!("---------------------------");
 
     //Arrays
-    let mut delays: [u32; 4] = [0; 4];
+    let mut delays: [u32; 4] = [0; 4]; //creates an array from 0 -> 3
     delays[1] = 12;
     let total: u32 = delays.iter().sum();
     println!("{} entries , {total} minutes", delays.len());
-    println!("{:?}", delays.get(4));
+    println!("{:?}", delays.get(4)); //returns none since its out of scope
 
+    println!("---------------------------");
 
+    //Vectors, growable sequences with push, pop, insert, remove
+    let mut seats = vec![14, 18];
+    seats.push(22); // appends to end
+    seats.insert(1, 16); //inserts at index 1
+    let removed = seats.remove(0); //removes 14 from index 0
+    let last = seats.pop(); // removes from end
+    println!("{seats:?}; removed {removed}; last {last:?}");
 
+    println!("---------------------------"); 
 
+    // Sorting Vectors
+    let mut distances = vec![9, 2, 15, 2];
+    distances.sort();
+    println!("{distances:?}");
+    println!("{:?}", distances.iter().position(|&km| km == 9));
+    println!("{:?}", distances.iter().min());
+    println!("Has 15:{}", distances.contains(&15));
+    println!("Where is 15?:{:?}", distances.iter().position(|&meow| meow == 15));
 
+    println!("---------------------------"); 
 
+    // Vector Practice
+    let readings = vec![11, 3, 14, 8];
+    let mut warm = Vec::new();
+    for &degrees in &readings {
+        if degrees >= 10 {
+            warm.push(degrees);
+        }
+    }
+    println!("Warm: {warm:?}; max: {:?}", readings.iter().max());
 
+    println!("---------------------------"); 
 
+    //tuples have a fixed number of inputs with differing types, a one elemenet tuple needs a trailing comma like JSON
+    let connection: (&str, u32, bool) = ("Green Line", 12, true);
+    let (line, minutes, accessible) = connection;
+    println!("{line}, {minutes} min, accessible: {accessible}");
+    println!("Line again: {}", connection.0);
+
+    println!("---------------------------"); 
+
+    //Hash Map
 
 
 
